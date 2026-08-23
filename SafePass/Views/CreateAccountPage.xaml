@@ -20,8 +20,16 @@
                     HeightRequest="100" />
 
             <Label Text="Password" />
-            <Entry x:Name="PasswordEntry"
-                   IsPassword="True" />
+            <Grid ColumnDefinitions="*,Auto"
+                  ColumnSpacing="10">
+                <Entry x:Name="PasswordEntry"
+                       Grid.Column="0"
+                       IsPassword="True" />
+                <Button x:Name="PasswordViewButton"
+                        Grid.Column="1"
+                        Text="Show"
+                        Clicked="ShowHidePassword" />
+            </Grid>
 
             <Button Text="Create account"
                     Clicked="OnCreateAccountClicked" />

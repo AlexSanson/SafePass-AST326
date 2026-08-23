@@ -1,5 +1,4 @@
 using SafePass.Models;
-using Microsoft.Maui.Storage;
 
 namespace SafePass.Views
 {
@@ -10,6 +9,12 @@ namespace SafePass.Views
         public CreateAccountPage()
         {
             InitializeComponent();
+        }
+
+        private void ShowHidePassword(object? sender, EventArgs e)
+        {
+            PasswordEntry.IsPassword = !PasswordEntry.IsPassword;
+            PasswordViewButton.Text = PasswordEntry.IsPassword ? "Show" : "Hide";
         }
 
         private async void OnCreateAccountClicked(object? sender, EventArgs e)
@@ -56,6 +61,8 @@ namespace SafePass.Views
             UsernameEntry.Text = string.Empty;
             NotesEditor.Text = string.Empty;
             PasswordEntry.Text = string.Empty;
+            PasswordEntry.IsPassword = true;
+            PasswordViewButton.Text = "Show";
 
             StatusLabel.Text = "Account created.";
             StatusLabel.IsVisible = true;
