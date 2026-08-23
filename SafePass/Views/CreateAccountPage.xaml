@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SafePass.Views.CreateAccountPage"
+             Title="Create Account">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+            <Label Text="Service name" />
+            <Entry x:Name="ServiceNameEntry" />
+
+            <Label Text="Category" />
+            <Entry x:Name="CategoryEntry" />
+
+            <Label Text="Username or reference" />
+            <Entry x:Name="UsernameEntry" />
+
+            <Label Text="Notes" />
+            <Editor x:Name="NotesEditor"
+                    HeightRequest="100" />
+
+            <Label Text="Password" />
+            <Entry x:Name="PasswordEntry"
+                   IsPassword="True" />
+
+            <Button Text="Create account"
+                    Clicked="OnCreateAccountClicked" />
+
+            <Label x:Name="StatusLabel"
+                   IsVisible="False" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

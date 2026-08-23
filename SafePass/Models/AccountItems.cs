@@ -1,7 +1,11 @@
+using SQLite;
+
 namespace SafePass.Models
 {
+    [Table("AccountItems")]
     public class AccountItems
     {
+        [PrimaryKey, AutoIncrement]
         public int ID { get; set; }
 
         public string ServiceName { get; set; } = string.Empty;
@@ -12,8 +16,8 @@ namespace SafePass.Models
 
         public string Notes { get; set; } = string.Empty;
 
-        public DateTime CreatedDate { get; set; } = DateTime.UtcNow;
+        public string PasswordKey { get; set; } = string.Empty;
 
-        public string Key { get; set; } = string.Empty;
+        public DateTime CreatedDate { get; set; } = DateTime.UtcNow;
     }
 }
