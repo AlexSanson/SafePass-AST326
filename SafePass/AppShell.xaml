@@ -7,7 +7,7 @@
     Title="SafePass">
 
     <ShellContent
-        Title="Home"
+        Title="Accounts"
         ContentTemplate="{DataTemplate views:MainPage}"
         Route="MainPage" />
 

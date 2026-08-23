@@ -1,3 +1,4 @@
+using SafePass.Data;
 using SafePass.Models;
 
 namespace SafePass.Views
@@ -33,11 +34,9 @@ namespace SafePass.Views
                 return;
             }
 
-            string passwordKey = $"account-password-{Guid.NewGuid():N}";
-
             try
             {
-                await SecureStorage.Default.SetAsync(passwordKey, PasswordEntry.Text);
+                await SecureStorage.Default.SetAsync("VerySecureStorageSuperSafe", PasswordEntry.Text);
             }
             catch (Exception)
             {
@@ -52,9 +51,22 @@ namespace SafePass.Views
                 Category = CategoryEntry.Text?.Trim() ?? string.Empty,
                 UsernameOrReference = UsernameEntry.Text?.Trim() ?? string.Empty,
                 Notes = NotesEditor.Text?.Trim() ?? string.Empty,
-                PasswordKey = passwordKey,
+                PasswordKey = "VerySecureStorageSuperSafe",
                 CreatedDate = DateTime.UtcNow
             };
+
+            try
+            {
+                await AccountDatabase.SaveAccountAsync(CreatedAccount);
+            }
+            catch (Exception)
+            {
+                SecureStorage.Default.Remove("VerySecureStorageSuperSafe");
+                CreatedAccount = null;
+                StatusLabel.Text = "Account could not be saved.";
+                StatusLabel.IsVisible = true;
+                return;
+            }
 
             ServiceNameEntry.Text = string.Empty;
             CategoryEntry.Text = string.Empty;
